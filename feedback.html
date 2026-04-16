@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Share your feedback and suggestions with the StudyHub team." />
+  <title>Feedback — StudyHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* FAQ accordion */
+    .faq-list { margin-top: 36px; }
+
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.2s;
+    }
+    .faq-question:hover { background-color: rgba(77,166,255,0.06); }
+
+    .faq-arrow { font-size: 0.7rem; transition: transform 0.25s; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Steps list */
+    .steps { counter-reset: step; margin-top: 4px; }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .step-num {
+      counter-increment: step;
+      content: counter(step);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(77,166,255,0.15);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+    .step-item p { color: var(--text-muted); font-size: 0.83rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">📚 Study<span>Hub</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="feedback.html" class="active">Feedback</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="notes.html">📝 Notes</a>
+    <a href="videos.html">🎬 Videos</a>
+    <a href="feedback.html" class="active">💬 Feedback</a>
+    <a href="signin.html">🔐 Sign In</a>
+  </div>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <div class="page-header">
+    <div class="container">
+      <h1>💬 Your <span>Feedback</span></h1>
+      <p>We read every message. Share what you think, request new content, or report a problem.</p>
+    </div>
+  </div>
+
+  <!-- ============ FEEDBACK SECTION ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="feedback-layout">
+
+        <!-- Left column: info -->
+        <div>
+          <h2>Get in <span>Touch</span></h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">
+            Your feedback helps us improve StudyHub for everyone.
+            Every suggestion is read and considered.
+          </p>
+
+          <div class="info-box">
+            <span class="ib-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="37515252535556545c77444342534e5f425519524f565a475b521954585a">[email&#160;protected]</a></span>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="ib-icon">🕐</span>
+            <div>
+              <strong>Response Time</strong>
+              <span>Usually within 24–48 hours</span>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="ib-icon">🌍</span>
+            <div>
+              <strong>Open To</strong>
+              <span>Students worldwide, all levels</span>
+            </div>
+          </div>
+
+          <!-- How we use feedback -->
+          <div style="margin-top: 28px;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 16px; color: var(--accent);">
+              📋 How We Use Your Feedback
+            </h4>
+            <div class="steps">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>You submit the form</h4>
+                  <p>Fill in your name, email, and message.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>We review it</h4>
+                  <p>Every submission is read and categorized.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>We act on it</h4>
+                  <p>New notes, fixes, and videos are added based on your requests.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div>
+                  <h4>We may reply</h4>
+                  <p>If you ask a question, we'll respond to your email.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: form -->
+        <div>
+          <div class="form-card">
+            <h3>Send a Message ✉️</h3>
+
+            <form id="feedbackForm" novalidate>
+
+              <!-- Name -->
+              <div class="form-group">
+                <label for="fname">Full Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="fname"
+                  class="form-control"
+                  placeholder="e.g. Ram kumar"
+                  autocomplete="name"
+                />
+                <div class="error-text" id="nameError"></div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="femail">Email Address <span class="required">*</span></label>
+                <input
+                  type="email"
+                  id="femail"
+                  class="form-control"
+                  placeholder="e.g. ram@gmail.com"
+                  autocomplete="email"
+                />
+                <div class="error-text" id="emailError"></div>
+              </div>
+
+              <!-- Feedback Type -->
+              <div class="form-group">
+                <label for="ftype">Feedback Type</label>
+                <select id="ftype" class="form-control" style="cursor:pointer;">
+                  <option value="">— Choose a type (optional) —</option>
+                  <option value="suggestion">💡 Suggestion</option>
+                  <option value="bug">🐛 Bug Report</option>
+                  <option value="request">📝 Content Request</option>
+                  <option value="compliment">⭐ Compliment</option>
+                  <option value="other">💬 Other</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label for="fmessage">Your Message <span class="required">*</span></label>
+                <textarea
+                  id="fmessage"
+                  class="form-control"
+                  placeholder="Write your message here… (at least 10 characters)"
+                  rows="5"
+                  maxlength="1000"
+                ></textarea>
+                <div style="text-align:right; font-size:0.75rem; color:var(--text-muted); margin-top:3px;">
+                  <span id="charCount">0</span> / 1000
+                </div>
+                <div class="error-text" id="msgError"></div>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                Send Feedback ✈
+              </button>
+
+              <!-- Success message (shown after valid submission) -->
+              <div class="success-banner" id="successBanner">
+                <span class="sb-icon">🎉</span>
+                <div>
+                  <strong>Thank you! Message received.</strong><br />
+                  <span style="font-weight:400; font-size:0.85rem;">We'll review it and may reply within 48 hours.</span>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div><!-- /feedback-layout -->
+
+      <!-- ---- FAQ ---- -->
+      <div style="max-width: 700px; margin: 56px auto 0;">
+        <h2 class="section-title" style="text-align:center;">Common <span>Questions</span></h2>
+        <p class="section-sub" style="text-align:center;">Quick answers to things students often ask.</p>
+
+        <div class="faq-list" id="faqList">
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Are all notes and videos free?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Yes — 100% free. There are no sign-ups, subscriptions, or hidden fees. StudyHub is a free resource for every student.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I request notes for a specific topic?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Absolutely! Use the feedback form above and select "Content Request". Describe the topic and subject, and we'll try to add it soon.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I download a note PDF?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Go to the <a href="notes.html">Notes page</a>, find the note you need, and click the "Download" button. In the live version, this would open or download the PDF directly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Why aren't the videos loading?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Click the video thumbnail to load the YouTube player. You need a working internet connection. If YouTube is blocked in your region, try using a VPN.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Does StudyHub work on mobile phones?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Yes! The website is fully responsive and works well on all screen sizes — phones, tablets, and desktops.
+            </div>
+          </div>
+
+        </div><!-- /faqList -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">📚 Study<span>Hub</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="videos.html">Videos</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <p class="footer-copy">© 2025 StudyHub · Free forever</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* FAQ accordion */
+    document.querySelectorAll('.faq-question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    /* Feedback message char counter */
+    var msgArea = document.getElementById('fmessage');
+    var charCount = document.getElementById('charCount');
+    if (msgArea && charCount) {
+      msgArea.addEventListener('input', function () {
+        charCount.textContent = msgArea.value.length;
+      });
+    }
+  </script>
+</body>
+</html>

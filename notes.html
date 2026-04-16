@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse and download free study notes organized by subject." />
+  <title>Notes — StudyHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">📚 Study<span>Hub</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="notes.html" class="active">Notes</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="notes.html" class="active">📝 Notes</a>
+    <a href="videos.html">🎬 Videos</a>
+    <a href="feedback.html">💬 Feedback</a>
+    <a href="signin.html">🔐 Sign In</a>
+  </div>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <div class="page-header">
+    <div class="container">
+      <h1>📝 Study <span>Notes</span></h1>
+      <p>Download free PDF notes organized by subject. Use the search bar to find a topic quickly.</p>
+    </div>
+  </div>
+
+  <!-- ============ NOTES SECTION ============ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Search bar -->
+      <div class="search-wrap">
+        <span class="s-icon">🔍</span>
+        <input
+          type="text"
+          id="noteSearch"
+          class="search-input"
+          placeholder="Search by title, subject, or keyword…"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Notes grid -->
+      <div class="notes-grid" id="notesGrid">
+
+        <!-- ---- MATHEMATICS ---- -->
+        <div class="note-card">
+          <span class="badge">Mathematics</span>
+          <h3>Differential Calculus</h3>
+          <p>Covers limits, derivatives, chain rule, implicit differentiation, and application problems with solved examples.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.4 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Mathematics</span>
+          <h3>Integral Calculus</h3>
+          <p>Definite and indefinite integrals, u-substitution, integration by parts, and area under curves.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 1.9 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Mathematics</span>
+          <h3>Linear Algebra</h3>
+          <p>Matrices, determinants, vector spaces, linear transformations, eigenvalues and eigenvectors explained.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 3.1 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Mathematics</span>
+          <h3>Probability & Statistics</h3>
+          <p>Probability rules, distributions, Bayes' theorem, hypothesis testing, and regression basics.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.0 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <!-- ---- SCIENCE ---- -->
+        <div class="note-card">
+          <span class="badge">Science</span>
+          <h3>Chemical Bonding</h3>
+          <p>Ionic, covalent, and metallic bonds; VSEPR theory; hybridization and resonance structures with diagrams.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.7 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Science</span>
+          <h3>Organic Chemistry Reactions</h3>
+          <p>Functional groups, IUPAC naming, SN1/SN2, elimination reactions, and aromatic chemistry.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 4.2 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Science</span>
+          <h3>Cell Biology & Genetics</h3>
+          <p>Cell structure, mitosis, meiosis, DNA replication, transcription, translation, and Mendelian genetics.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 3.5 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <!-- ---- PHYSICS ---- -->
+        <div class="note-card">
+          <span class="badge">Physics</span>
+          <h3>Mechanics — Kinematics</h3>
+          <p>Newton's laws, projectile motion, circular motion, work-energy theorem, and momentum problems.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.9 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Physics</span>
+          <h3>Electromagnetism</h3>
+          <p>Coulomb's law, Gauss's law, capacitors, magnetic fields, Faraday's law, and Maxwell's equations.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 3.3 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Physics</span>
+          <h3>Modern Physics</h3>
+          <p>Photoelectric effect, wave-particle duality, Heisenberg uncertainty principle, and special relativity.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.2 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <!-- ---- COMPUTER SCIENCE ---- -->
+        <div class="note-card">
+          <span class="badge">Computer Science</span>
+          <h3>Data Structures & Algorithms</h3>
+          <p>Arrays, linked lists, stacks, queues, trees, graphs, sorting algorithms, and Big O complexity.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 4.8 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Computer Science</span>
+          <h3>Operating Systems</h3>
+          <p>Process scheduling, deadlock, memory paging, virtual memory, file systems, and CPU management.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 3.6 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">Computer Science</span>
+          <h3>Database Management & SQL</h3>
+          <p>ER diagrams, normalization, SQL queries, joins, transactions, ACID properties, and indexing.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.8 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <!-- ---- ENGLISH ---- -->
+        <div class="note-card">
+          <span class="badge">English</span>
+          <h3>English Grammar — Full Reference</h3>
+          <p>Parts of speech, tenses, active/passive voice, direct/indirect speech, clauses, and punctuation rules.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 1.6 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">English</span>
+          <h3>Essay Writing Guide</h3>
+          <p>How to structure essays, write strong thesis statements, develop arguments, and write clear conclusions.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 1.2 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <!-- ---- HISTORY ---- -->
+        <div class="note-card">
+          <span class="badge">History</span>
+          <h3>World Wars — Causes & Effects</h3>
+          <p>World War I and II: alliances, key battles, political causes, consequences, and peace treaties.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.3 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <span class="badge">History</span>
+          <h3>Indian Independence Movement</h3>
+          <p>British colonialism, nationalist movements, Gandhi's campaigns, Partition of 1947, and post-independence India.</p>
+          <div class="note-footer">
+            <span class="note-size">📄 PDF · 2.0 MB</span>
+            <a href="#" class="btn btn-primary btn-sm" onclick="fakeDownload(event, this)">📥 Download</a>
+          </div>
+        </div>
+
+      </div><!-- /notes-grid -->
+
+      <!-- Shown when no notes match the search -->
+      <div class="no-results" id="noResults">
+        <span class="nr-icon">🔍</span>
+        <p>No notes found for "<strong id="searchTerm"></strong>".<br />Try a different keyword or subject name.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">📚 Study<span>Hub</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="videos.html">Videos</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <p class="footer-copy">© 2025 StudyHub · Free forever</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /*
+      Show the searched term in the no-results message.
+      (Extends the search in script.js slightly.)
+    */
+    var searchInput2 = document.getElementById('noteSearch');
+    var searchTermEl = document.getElementById('searchTerm');
+    if (searchInput2 && searchTermEl) {
+      searchInput2.addEventListener('input', function () {
+        if (searchTermEl) searchTermEl.textContent = searchInput2.value;
+      });
+    }
+
+    /*
+      Simulate a download click (placeholder behavior).
+      Replace with a real PDF href in production.
+    */
+    function fakeDownload(event, btn) {
+      event.preventDefault();
+      var original = btn.textContent;
+      btn.textContent = '⏳ Getting ready…';
+      btn.style.pointerEvents = 'none';
+      setTimeout(function () {
+        btn.textContent = '✅ Done!';
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.style.pointerEvents = '';
+        }, 1800);
+      }, 900);
+    }
+  </script>
+</body>
+</html>

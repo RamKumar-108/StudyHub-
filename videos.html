@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Watch free YouTube study video lessons organized by subject." />
+  <title>Videos — StudyHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Subject heading for each group */
+    .subject-heading {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Group spacing */
+    .video-group {
+      margin-bottom: 48px;
+    }
+
+    /* Filter buttons */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: rgba(77, 166, 255, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Hidden group */
+    .video-group.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">📚 Study<span>Hub</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="videos.html" class="active">Videos</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="notes.html">📝 Notes</a>
+    <a href="videos.html" class="active">🎬 Videos</a>
+    <a href="feedback.html">💬 Feedback</a>
+    <a href="signin.html">🔐 Sign In</a>
+  </div>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <div class="page-header">
+    <div class="container">
+      <h1>🎬 Video <span>Lessons</span></h1>
+      <p>Watch hand-picked YouTube lessons. Click a thumbnail to load the player.</p>
+    </div>
+  </div>
+
+  <!-- ============ VIDEOS SECTION ============ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Filter buttons -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-group="all">All</button>
+        <button class="filter-btn" data-group="mathematics">📐 Mathematics</button>
+        <button class="filter-btn" data-group="physics">⚡ Physics</button>
+        <button class="filter-btn" data-group="computer-science">💻 Computer Science</button>
+        <button class="filter-btn" data-group="biology">🧬 Biology</button>
+        <button class="filter-btn" data-group="english">📖 English</button>
+      </div>
+
+      <!-- ---- MATHEMATICS ---- -->
+      <div class="video-group" data-group="mathematics">
+        <div class="subject-heading">📐 Mathematics</div>
+        <div class="videos-grid">
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="WUvTyaaNkzM">
+                <video src="https://youtu.be/WUvTyaaNkzM?si=qVM3gYLRwdrA-Bam"></video>
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Calculus</span>
+              <h3>The Essence of Calculus</h3>
+              <p>Visual introduction to calculus by 3Blue1Brown — transforms how you think about derivatives.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="byXmAHSp_2M">
+                <video src="https://youtu.be/fNk_zzaMoSs?si=f1qOq4i8oljNTGxx"></video>
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Linear Algebra</span>
+              <h3>Essence of Linear Algebra</h3>
+              <p>Intuitive visual explanations of vectors, matrices, and linear transformations.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="iUQR0enP7RQ">
+                <img src="https://img.youtube.com/vi/iUQR0enP7RQ/hqdefault.jpg" alt="Statistics" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Statistics</span>
+              <h3>Statistics Full Course for Beginners</h3>
+              <p>Complete statistics course covering probability, distributions, and hypothesis testing.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- PHYSICS ---- -->
+      <div class="video-group" data-group="physics">
+        <div class="subject-heading">⚡ Physics</div>
+        <div class="videos-grid">
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="7SiW_x3cUBo">
+                <img src="https://img.youtube.com/vi/7SiW_x3cUBo/hqdefault.jpg" alt="Quantum Mechanics" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Quantum Physics</span>
+              <h3>The Double Slit Experiment</h3>
+              <p>One of the most mind-bending experiments in physics, explained with clear visuals.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="NnMIhxWRGNw">
+                <img src="https://img.youtube.com/vi/NnMIhxWRGNw/hqdefault.jpg" alt="Special Relativity" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Relativity</span>
+              <h3>Special Relativity — Time Dilation</h3>
+              <p>Einstein's special relativity: time dilation, length contraction, and E=mc² explained simply.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="9tt5K9APXHY">
+                <img src="https://img.youtube.com/vi/9tt5K9APXHY/hqdefault.jpg" alt="Electromagnetism" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Electromagnetism</span>
+              <h3>Maxwell's Equations Explained</h3>
+              <p>How electricity and magnetism unify — visualized and explained step by step.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- COMPUTER SCIENCE ---- -->
+      <div class="video-group" data-group="computer-science">
+        <div class="subject-heading">💻 Computer Science</div>
+        <div class="videos-grid">
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="OkmNXy7er84">
+                <img src="https://img.youtube.com/vi/OkmNXy7er84/hqdefault.jpg" alt="Python" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Python</span>
+              <h3>Python for Beginners — Full Course</h3>
+              <p>Learn Python from scratch: variables, functions, OOP, and real-world projects.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="pkYVOmU3MgA">
+                <img src="https://img.youtube.com/vi/pkYVOmU3MgA/hqdefault.jpg" alt="DSA" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">DSA</span>
+              <h3>Data Structures & Algorithms</h3>
+              <p>Full DSA course: arrays, trees, graphs, sorting, and dynamic programming explained clearly.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="Delhiyd_ripQ">
+                <img src="https://img.youtube.com/vi/Delhiyd_ripQ/hqdefault.jpg" alt="Operating Systems" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Operating Systems</span>
+              <h3>OS Concepts — Crash Course</h3>
+              <p>Processes, threads, scheduling, memory management, and file systems from the ground up.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- BIOLOGY ---- -->
+      <div class="video-group" data-group="biology">
+        <div class="subject-heading">🧬 Biology</div>
+        <div class="videos-grid">
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="itsb2SqR-R0">
+                <img src="https://img.youtube.com/vi/itsb2SqR-R0/hqdefault.jpg" alt="DNA Replication" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Genetics</span>
+              <h3>DNA Replication — Animated</h3>
+              <p>See how DNA unwinds and copies itself with beautiful molecular animations.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="e4MSN6IImpI">
+                <img src="https://img.youtube.com/vi/e4MSN6IImpI/hqdefault.jpg" alt="Photosynthesis" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Biochemistry</span>
+              <h3>Photosynthesis — How Plants Make Food</h3>
+              <p>Light reactions, the Calvin cycle, and the role of chlorophyll explained with animations.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="8dsTvBaUMvw">
+                <img src="https://img.youtube.com/vi/8dsTvBaUMvw/hqdefault.jpg" alt="Cell Division" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Cell Biology</span>
+              <h3>Mitosis & Meiosis Explained</h3>
+              <p>A clear walkthrough of both types of cell division with labeled stage illustrations.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ---- ENGLISH ---- -->
+      <div class="video-group" data-group="english">
+        <div class="subject-heading">📖 English</div>
+        <div class="videos-grid">
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="8LdFI-Wk30Q">
+                <img src="https://img.youtube.com/vi/8LdFI-Wk30Q/hqdefault.jpg" alt="Essay Writing" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Writing</span>
+              <h3>How to Write a Perfect Essay</h3>
+              <p>Step-by-step guide to structure, thesis statements, paragraphs, and conclusions.</p>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <div class="video-thumb" data-id="gJ-ZJnoT2PM">
+                <img src="https://img.youtube.com/vi/gJ-ZJnoT2PM/hqdefault.jpg" alt="Grammar" />
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="v-tag">Grammar</span>
+              <h3>English Grammar — Complete Guide</h3>
+              <p>Master parts of speech, tenses, clauses, and the most common grammar mistakes.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">📚 Study<span>Hub</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="videos.html">Videos</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <p class="footer-copy">© 2025 StudyHub · Videos sourced from YouTube for educational use · Free forever</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /*
+      Subject filter — show/hide video groups
+    */
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var videoGroups = document.querySelectorAll('.video-group');
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        /* Update active button */
+        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+
+        var selected = btn.getAttribute('data-group');
+
+        /* Show or hide each group */
+        videoGroups.forEach(function (group) {
+          if (selected === 'all' || group.getAttribute('data-group') === selected) {
+            group.classList.remove('hidden');
+          } else {
+            group.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

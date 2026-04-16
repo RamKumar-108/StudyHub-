@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free online notes and study materials for students." />
+  <title>StudyHub — Online Notes & Study Material Hub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Welcome banner shown after login */
+    .welcome-banner {
+      background-color: rgba(77, 166, 255, 0.08);
+      border-bottom: 1px solid rgba(77, 166, 255, 0.18);
+      padding: 10px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .welcome-banner span { color: var(--text-muted); font-weight: 400; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">📚 Study<span>Hub</span></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <!-- Sign Out is injected here by script.js -->
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="notes.html">📝 Notes</a>
+    <a href="videos.html">🎬 Videos</a>
+    <a href="feedback.html">💬 Feedback</a>
+    <!-- Sign Out injected by script.js -->
+  </div>
+
+  <!-- ============ WELCOME BANNER (filled by JS) ============ -->
+  <div class="welcome-banner" id="welcomeBanner" style="display:none;"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-icon">📚</span>
+      <h1>Your Free<br /><span>Study Material Hub</span></h1>
+      <p>
+        Access notes, watch video lessons, and boost your studies —
+        all in one simple, easy-to-use place.
+      </p>
+      <div class="hero-buttons">
+        <a href="notes.html" class="btn btn-primary">📝 Browse Notes</a>
+        <a href="videos.html" class="btn btn-outline">🎬 Watch Videos</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What's Inside <span>StudyHub?</span></h2>
+      <p class="section-sub">Everything a student needs, in one place.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="f-icon">📄</span>
+          <h3>Study Notes</h3>
+          <p>Subject-wise PDF notes you can read or download anytime.</p>
+        </div>
+        <div class="feature-card">
+          <span class="f-icon">🎬</span>
+          <h3>Video Lessons</h3>
+          <p>Curated YouTube videos for key topics across subjects.</p>
+        </div>
+        <div class="feature-card">
+          <span class="f-icon">🔍</span>
+          <h3>Quick Search</h3>
+          <p>Find what you need fast with the built-in search on the Notes page.</p>
+        </div>
+        <div class="feature-card">
+          <span class="f-icon">📱</span>
+          <h3>Mobile Friendly</h3>
+          <p>Works perfectly on phones, tablets, and desktop browsers.</p>
+        </div>
+        <div class="feature-card">
+          <span class="f-icon">🆓</span>
+          <h3>Completely Free</h3>
+          <p>No hidden fees. All resources are 100% free to access.</p>
+        </div>
+        <div class="feature-card">
+          <span class="f-icon">💬</span>
+          <h3>Give Feedback</h3>
+          <p>Help us improve by sharing your suggestions and ideas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============ QUICK LINKS ============ -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Get Started <span>Now</span></h2>
+      <p class="section-sub">Jump straight to the resource you need.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+        <div class="feature-card" style="text-align:left;padding:28px;">
+          <span class="f-icon">📝</span>
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Study Notes</h3>
+          <p style="margin-bottom:20px;">Browse notes organized by subject. Download PDFs with one click.</p>
+          <a href="notes.html" class="btn btn-primary btn-sm">Go to Notes →</a>
+        </div>
+        <div class="feature-card" style="text-align:left;padding:28px;">
+          <span class="f-icon">🎬</span>
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Video Lessons</h3>
+          <p style="margin-bottom:20px;">Watch hand-picked YouTube lessons on Maths, Science, CS, and more.</p>
+          <a href="videos.html" class="btn btn-primary btn-sm">Go to Videos →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">📚 Study<span>Hub</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="videos.html">Videos</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <p class="footer-copy">© 2025 StudyHub · Made for students, by students · Free forever</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* Show personalised welcome banner */
+    (function showWelcome() {
+      try {
+        var s = JSON.parse(localStorage.getItem('sh_session') || 'null');
+        if (!s || !s.loggedIn) return;
+        var banner = document.getElementById('welcomeBanner');
+        if (!banner) return;
+        var firstName = s.name.split(' ')[0];
+        banner.innerHTML =
+          '👋 Welcome back, <strong>' + firstName + '</strong>! &nbsp;' +
+          '<span>Ready to study? Pick up where you left off.</span>';
+        banner.style.display = 'block';
+      } catch(e) {}
+    })();
+  </script>
+</body>
+</html>

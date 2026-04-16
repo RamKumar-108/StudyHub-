@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to StudyHub to access your study notes and videos." />
+  <title>Sign In — StudyHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .auth-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .auth-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .auth-logo { text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .auth-logo span { color: var(--accent); }
+    .auth-tagline { text-align: center; color: var(--text-muted); font-size: 0.87rem; margin-bottom: 26px; }
+
+    /* Tab switcher */
+    .auth-tabs {
+      display: flex;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .auth-tab {
+      flex: 1; padding: 9px; border: none; border-radius: 6px;
+      background: none; color: var(--text-muted);
+      font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: background-color 0.2s, color 0.2s;
+    }
+    .auth-tab.active { background-color: var(--accent); color: #0f1923; }
+
+    /* Panels */
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+
+    /* Demo hint box */
+    .demo-box {
+      background-color: rgba(77, 166, 255, 0.08);
+      border: 1px solid rgba(77, 166, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .demo-box strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    .demo-box code {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: monospace;
+      color: var(--text-main);
+      font-size: 0.81rem;
+    }
+    .demo-fill-btn {
+      background: none; border: 1px solid var(--border); border-radius: 5px;
+      color: var(--accent); font-family: 'Nunito', sans-serif; font-size: 0.77rem;
+      font-weight: 700; cursor: pointer; padding: 3px 10px; margin-top: 6px;
+      transition: background-color 0.2s;
+    }
+    .demo-fill-btn:hover { background-color: rgba(77,166,255,0.1); }
+
+    /* Password toggle */
+    .pw-wrap { position: relative; }
+    .pw-wrap .form-control { padding-right: 44px; }
+    .pw-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      font-size: 1rem; padding: 2px; line-height: 1;
+    }
+    .pw-toggle:hover { color: var(--accent); }
+
+    /* Forgot link */
+    .forgot-link { text-align: right; margin-top: 4px; }
+    .forgot-link a { font-size: 0.79rem; color: var(--text-muted); }
+    .forgot-link a:hover { color: var(--accent); }
+
+    /* Switch link */
+    .switch-text { text-align: center; margin-top: 18px; font-size: 0.86rem; color: var(--text-muted); }
+    .switch-text button {
+      background: none; border: none; color: var(--accent);
+      font-family: 'Nunito', sans-serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; padding: 0;
+    }
+    .switch-text button:hover { text-decoration: underline; }
+
+    /* Strength meter */
+    .strength-bar { height: 4px; border-radius: 2px; background-color: var(--border); margin-top: 6px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 2px; width: 0%; transition: width 0.3s, background-color 0.3s; }
+    .strength-label { font-size: 0.74rem; margin-top: 3px; color: var(--text-muted); }
+
+    /* Auth banners */
+    .auth-error, .auth-success {
+      display: none; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 7px; margin-bottom: 16px;
+      font-size: 0.87rem; font-weight: 600;
+    }
+    .auth-error  { background-color: rgba(224,92,92,0.1);  border: 1px solid rgba(224,92,92,0.25);  color: var(--danger);  }
+    .auth-success{ background-color: rgba(76,175,130,0.1); border: 1px solid rgba(76,175,130,0.25); color: var(--success); }
+    .auth-error.show, .auth-success.show { display: flex; }
+
+    /* Checkbox */
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text-muted); cursor: pointer; }
+    .check-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Back home */
+    .back-home { text-align: center; margin-top: 18px; font-size: 0.82rem; }
+    .back-home a { color: var(--text-muted); }
+    .back-home a:hover { color: var(--accent); }
+
+    @media (max-width: 480px) { .auth-box { padding: 28px 18px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="signin.html" class="nav-logo">📚 Study<span>Hub</span></a>
+      <span style="font-size:0.85rem;color:var(--text-muted);">Student Portal</span>
+    </div>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-box">
+
+      <div class="auth-logo">📚 Study<span>Hub</span></div>
+      <p class="auth-tagline">Your free study material platform</p>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+        <button class="auth-tab"        id="tabSignUp" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- ======== SIGN IN ======== -->
+      <div class="auth-panel active" id="panelSignIn">
+
+        <div class="demo-box">
+          <strong>🧪 Demo Accounts — try these:</strong>
+          Email: <code>student@studyhub.com</code> &nbsp;·&nbsp; Password: <code>student123</code><br />
+          Email: <code>admin@studyhub.com</code> &nbsp;·&nbsp; Password: <code>admin123</code>
+          <br />
+          <button class="demo-fill-btn" onclick="fillDemo('student@studyhub.com','student123')">⚡ Fill Student</button>
+          &nbsp;
+          <button class="demo-fill-btn" onclick="fillDemo('admin@studyhub.com','admin123')">⚡ Fill Admin</button>
+        </div>
+
+        <div class="auth-error" id="signinError">
+          <span>⚠</span><span id="signinErrorMsg">Incorrect email or password.</span>
+        </div>
+
+        <form id="signinForm" novalidate>
+          <div class="form-group">
+            <label for="siEmail">Email Address <span class="required">*</span></label>
+            <input type="email" id="siEmail" class="form-control" placeholder="your@email.com" autocomplete="email" />
+            <div class="error-text" id="siEmailErr"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="siPassword">Password <span class="required">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="siPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('siPassword',this)" title="Show/hide">👁</button>
+            </div>
+            <div class="error-text" id="siPassErr"></div>
+            <div class="forgot-link"><a href="#" onclick="showForgot();return false;">Forgot password?</a></div>
+          </div>
+
+          <div class="form-group">
+            <label class="check-row">
+              <input type="checkbox" id="siRemember" /> Remember me for 7 days
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="signinBtn">Sign In →</button>
+        </form>
+
+        <div class="switch-text">
+          No account? <button onclick="switchTab('signup')">Create one free →</button>
+        </div>
+      </div>
+
+      <!-- ======== SIGN UP ======== -->
+      <div class="auth-panel" id="panelSignUp">
+
+        <div class="auth-success" id="signupSuccess">
+          <span>✅</span>
+          <span>Account created! <button onclick="switchTab('signin')" style="background:none;border:none;color:var(--success);font-family:'Nunito',sans-serif;font-size:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;">Sign in now →</button></span>
+        </div>
+
+        <div class="auth-error" id="signupError">
+          <span>⚠</span><span id="signupErrorMsg">Something went wrong.</span>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="suName">Full Name <span class="required">*</span></label>
+            <input type="text" id="suName" class="form-control" placeholder="e.g. Priya Sharma" autocomplete="name" />
+            <div class="error-text" id="suNameErr"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="suEmail">Email Address <span class="required">*</span></label>
+            <input type="email" id="suEmail" class="form-control" placeholder="your@email.com" autocomplete="email" />
+            <div class="error-text" id="suEmailErr"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="suPassword">Password <span class="required">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="suPassword" class="form-control" placeholder="Min. 6 characters" autocomplete="new-password" oninput="checkStrength(this.value)" />
+              <button type="button" class="pw-toggle" onclick="togglePw('suPassword',this)" title="Show/hide">👁</button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <div class="strength-label" id="strengthLabel"></div>
+            <div class="error-text" id="suPassErr"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="suConfirm">Confirm Password <span class="required">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="suConfirm" class="form-control" placeholder="Repeat your password" autocomplete="new-password" />
+              <button type="button" class="pw-toggle" onclick="togglePw('suConfirm',this)" title="Show/hide">👁</button>
+            </div>
+            <div class="error-text" id="suConfirmErr"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="check-row">
+              <input type="checkbox" id="suAgree" />
+              I agree to the <a href="#" style="color:var(--accent);">Terms of Use</a>
+            </label>
+            <div class="error-text" id="suAgreeErr"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create Account →</button>
+        </form>
+
+        <div class="switch-text">
+          Already have an account? <button onclick="switchTab('signin')">Sign in →</button>
+        </div>
+      </div>
+
+      <div class="back-home"><a href="index.html">← Back to Home</a></div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">📚 Study<span>Hub</span></div>
+      <p class="footer-copy">© 2025 StudyHub · Free forever</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ================================================
+       SIGN IN PAGE — all auth logic
+       ================================================ */
+
+    /* Demo / pre-seeded accounts */
+    var DEMO_ACCOUNTS = [
+      { name: 'Student User', email: 'student@studyhub.com', password: 'student123' },
+      { name: 'Admin User',   email: 'admin@studyhub.com',   password: 'admin123'   }
+    ];
+
+    /* Seed demo accounts once */
+    (function seedAccounts() {
+      var list = getAccounts();
+      DEMO_ACCOUNTS.forEach(function (d) {
+        if (!list.find(function (a) { return a.email === d.email; })) list.push(d);
+      });
+      saveAccounts(list);
+    })();
+
+    function getAccounts() {
+      try { return JSON.parse(localStorage.getItem('sh_accounts') || '[]'); } catch(e) { return []; }
+    }
+    function saveAccounts(arr) { localStorage.setItem('sh_accounts', JSON.stringify(arr)); }
+
+    /* If already logged in, go home */
+    (function redirectIfLoggedIn() {
+      try {
+        var s = JSON.parse(localStorage.getItem('sh_session') || 'null');
+        if (s && s.loggedIn) window.location.href = 'index.html';
+      } catch(e) {}
+    })();
+
+    /* Tab switcher */
+    function switchTab(tab) {
+      var si = tab === 'signin';
+      document.getElementById('tabSignIn').classList.toggle('active', si);
+      document.getElementById('tabSignUp').classList.toggle('active', !si);
+      document.getElementById('panelSignIn').classList.toggle('active', si);
+      document.getElementById('panelSignUp').classList.toggle('active', !si);
+      hideBanner('signinError'); hideBanner('signupError'); hideBanner('signupSuccess');
+    }
+
+    function showBanner(id) { var el=document.getElementById(id); if(el) el.classList.add('show'); }
+    function hideBanner(id) { var el=document.getElementById(id); if(el) el.classList.remove('show'); }
+
+    /* Password toggle */
+    function togglePw(id, btn) {
+      var inp = document.getElementById(id);
+      if (inp.type === 'password') { inp.type = 'text';     btn.textContent = '🙈'; }
+      else                         { inp.type = 'password'; btn.textContent = '👁';  }
+    }
+
+    /* Password strength */
+    function checkStrength(val) {
+      var fill = document.getElementById('strengthFill');
+      var lbl  = document.getElementById('strengthLabel');
+      var score = 0;
+      if (val.length >= 6)  score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      var colors = ['','#e05c5c','#e09a5c','#e0d05c','#4caf82','#4da6ff'];
+      var labels = ['','Very weak','Weak','Fair','Strong','Very strong'];
+      fill.style.width = (score * 20) + '%';
+      fill.style.backgroundColor = colors[score] || '';
+      lbl.textContent = val.length ? labels[score] : '';
+    }
+
+    /* Quick fill demo */
+    function fillDemo(email, pw) {
+      document.getElementById('siEmail').value    = email;
+      document.getElementById('siPassword').value = pw;
+      hideBanner('signinError');
+    }
+
+    /* Forgot password */
+    function showForgot() {
+      var email = document.getElementById('siEmail').value.trim();
+      if (email) alert('📧 A reset link would be sent to:\n' + email + '\n\n(Demo only — no real email is sent.)');
+      else { alert('Please type your email first, then click "Forgot password?".'); document.getElementById('siEmail').focus(); }
+    }
+
+    /* Field error helpers */
+    function setErr(inputId, errId, msg) {
+      var inp = document.getElementById(inputId);
+      var err = document.getElementById(errId);
+      if (inp) inp.classList.add('is-error');
+      if (err) { err.textContent = msg; err.classList.add('show'); }
+    }
+    function clrErr(inputId, errId) {
+      var inp = document.getElementById(inputId);
+      var err = document.getElementById(errId);
+      if (inp) inp.classList.remove('is-error');
+      if (err) { err.textContent = ''; err.classList.remove('show'); }
+    }
+
+    /* Clear errors on input */
+    document.querySelectorAll('.form-control').forEach(function(inp) {
+      inp.addEventListener('input', function() {
+        inp.classList.remove('is-error');
+        var g = inp.closest ? inp.closest('.form-group') : null;
+        if (g) { var e = g.querySelector('.error-text'); if (e) { e.textContent = ''; e.classList.remove('show'); } }
+        hideBanner('signinError'); hideBanner('signupError');
+      });
+    });
+
+    /* ---- SIGN IN SUBMIT ---- */
+    document.getElementById('signinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('siEmail').value.trim().toLowerCase();
+      var pw    = document.getElementById('siPassword').value;
+      var ok    = true;
+
+      clrErr('siEmail','siEmailErr'); clrErr('siPassword','siPassErr'); hideBanner('signinError');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setErr('siEmail','siEmailErr','Please enter a valid email address.'); ok = false;
+      }
+      if (!pw) { setErr('siPassword','siPassErr','Please enter your password.'); ok = false; }
+      if (!ok) return;
+
+      var match = getAccounts().find(function(a) { return a.email.toLowerCase()===email && a.password===pw; });
+
+      if (!match) {
+        document.getElementById('signinErrorMsg').textContent = 'Incorrect email or password. Please try again.';
+        showBanner('signinError');
+        document.getElementById('siPassword').value = '';
+        return;
+      }
+
+      /* Save session */
+      localStorage.setItem('sh_session', JSON.stringify({
+        name: match.name, email: match.email, loggedIn: true,
+        loginTime: Date.now(), remember: document.getElementById('siRemember').checked
+      }));
+
+      var btn = document.getElementById('signinBtn');
+      btn.textContent = '✅ Signed in! Redirecting…'; btn.disabled = true;
+      setTimeout(function() { window.location.href = 'index.html'; }, 900);
+    });
+
+    /* ---- SIGN UP SUBMIT ---- */
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name    = document.getElementById('suName').value.trim();
+      var email   = document.getElementById('suEmail').value.trim().toLowerCase();
+      var pw      = document.getElementById('suPassword').value;
+      var confirm = document.getElementById('suConfirm').value;
+      var agree   = document.getElementById('suAgree').checked;
+      var ok      = true;
+
+      ['suName','suEmail','suPassword','suConfirm'].forEach(function(id){ clrErr(id,id+'Err'); });
+      hideBanner('signupError'); hideBanner('signupSuccess');
+      var agE = document.getElementById('suAgreeErr');
+      if (agE) { agE.textContent=''; agE.classList.remove('show'); }
+
+      if (name.length < 2) { setErr('suName','suNameErr','Please enter your full name (at least 2 chars).'); ok=false; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('suEmail','suEmailErr','Please enter a valid email.'); ok=false; }
+      if (pw.length < 6) { setErr('suPassword','suPassErr','Password must be at least 6 characters.'); ok=false; }
+      if (pw !== confirm) { setErr('suConfirm','suConfirmErr','Passwords do not match.'); ok=false; }
+      if (!agree) { if (agE){ agE.textContent='You must agree to the Terms of Use.'; agE.classList.add('show'); } ok=false; }
+      if (!ok) return;
+
+      var accounts = getAccounts();
+      if (accounts.find(function(a){ return a.email.toLowerCase()===email; })) {
+        document.getElementById('signupErrorMsg').textContent = 'An account with this email already exists.';
+        showBanner('signupError'); return;
+      }
+
+      accounts.push({ name:name, email:email, password:pw });
+      saveAccounts(accounts);
+      document.getElementById('signupForm').reset();
+      document.getElementById('strengthFill').style.width='0%';
+      document.getElementById('strengthLabel').textContent='';
+      showBanner('signupSuccess');
+    });
+  </script>
+</body>
+</html>
